@@ -4,4 +4,4 @@ Disallow: /dashboard
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://shamccsh.com/sitemap.xml
+Sitemap: https://shamcashappsy.com/sitemap.xml

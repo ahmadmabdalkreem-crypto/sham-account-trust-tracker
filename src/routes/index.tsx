@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://shamccsh.com/" },
+      { property: "og:url", content: "https://shamcashappsy.com/" },
       { property: "og:site_name", content: "شام كاش سوريا" },
       { property: "og:locale", content: "ar_SY" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
-      { rel: "canonical", href: "https://shamccsh.com/" },
+      { rel: "canonical", href: "https://shamcashappsy.com/" },
       { rel: "preload", as: "image", href: shamLogo, fetchPriority: "high" },
     ],
   }),
