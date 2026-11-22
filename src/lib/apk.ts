@@ -7,7 +7,7 @@ import apkAsset from "@/assets/shamcash.apk.asset.json";
 export const APK = {
   url: apkAsset.url ? "/api/public/shamcash/apk" : "",
   version: "3.0.2",
-  size: "4.8 MB",
+  size: "6.6 MB",
   android: "Android 8.0+",
 } as const;
 
