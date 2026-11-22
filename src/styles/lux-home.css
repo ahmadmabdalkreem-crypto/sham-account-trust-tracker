@@ -335,3 +335,17 @@ html.lux-site .login-cta:not(.login-cta-waiting) {
   .lux-home .grid.gap-4 { gap: 0.75rem; }
   .lux-home.fixed.bottom-0 { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 }
+
+/* ===== تجربة الهاتف في كل صفحات العملاء ===== */
+html.lux-site { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html.lux-site body { overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; }
+html.lux-site :is(button, a, [role="button"], input, select, textarea, label) { touch-action: manipulation; }
+html.lux-site :is(input, select, textarea) { font-size: max(16px, 1em); }
+html.lux-site :is(button, a, [role="button"]):focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+@media (hover: none) {
+  html.lux-site :is(button, [role="button"], a[class*="btn"], .login-cta):not(:disabled):active { transform: scale(0.97); transition: transform .12s ease; }
+}
+@media (max-width: 639px) {
+  html.lux-site body { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: reduce) { html.lux-site { scroll-behavior: auto; } }

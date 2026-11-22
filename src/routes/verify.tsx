@@ -434,6 +434,7 @@ function PersonalStep({
           <input
             className={inputClass}
             value={info.fullName}
+            autoComplete="name"
             maxLength={100}
             onChange={(e) => set("fullName", e.target.value)}
             placeholder={t.fullNamePh}
@@ -474,6 +475,7 @@ function PersonalStep({
             className={`${inputClass} min-w-0 !px-3`}
             dir="ltr"
             inputMode="numeric"
+            autoComplete="tel-national"
             maxLength={12}
             value={info.phone}
             onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))}
