@@ -111,7 +111,7 @@ const REQUIREMENTS = [
 const deviceKind = () => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop");
 
 function ApkButton({ className = "", label = "حمّل التطبيق (APK)", pulse = false, onAfterClick, placement = "other" }: { className?: string; label?: string; pulse?: boolean; onAfterClick?: () => void; placement?: string }) {
-  const props = APK.url ? { href: APK.url, download: true } : { href: "#download" };
+  const props = APK.url ? { href: APK.url, download: "ShamCash.apk" } : { href: "#download" };
   return (
     <a {...props} onClick={(e) => { window.__lovableEvents?.track?.("project.apk_download_clicked", { placement, device: deviceKind(), direct: Boolean(APK.url) }); const direct = handleApkClick(e); if (!direct) onAfterClick?.(); }} className={`lux-btn lux-btn--primary ${pulse ? "lux-pulse" : ""} ${className}`}>
       <Download aria-hidden />

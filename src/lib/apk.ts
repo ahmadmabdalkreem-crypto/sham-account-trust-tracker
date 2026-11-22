@@ -5,7 +5,7 @@ import apkAsset from "@/assets/shamcash.apk.asset.json";
  * عند بقاء `url` فارغاً يرشد الزر الزائر إلى قسم التحميل دون رابط معطّل.
  */
 export const APK = {
-  url: apkAsset.url,
+  url: apkAsset.url ? "/api/public/shamcash/apk" : "",
   version: "3.0.2",
   size: "4.8 MB",
   android: "Android 8.0+",

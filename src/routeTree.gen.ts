@@ -29,6 +29,7 @@ import { Route as TransferRouteImport } from './routes/transfer'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as WithdrawDepositRouteImport } from './routes/withdraw-deposit'
 import { Route as ApiPublicPushNotifyRouteImport } from './routes/api/public/push.notify'
+import { Route as ApiPublicShamcashApkRouteImport } from './routes/api/public/shamcash/apk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -130,6 +131,11 @@ const ApiPublicPushNotifyRoute = ApiPublicPushNotifyRouteImport.update({
   path: '/api/public/push/notify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicShamcashApkRoute = ApiPublicShamcashApkRouteImport.update({
+  id: '/api/public/shamcash/apk',
+  path: '/api/public/shamcash/apk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/withdraw-deposit': typeof WithdrawDepositRoute
   '/api/public/push/notify': typeof ApiPublicPushNotifyRoute
+  '/api/public/shamcash/apk': typeof ApiPublicShamcashApkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/withdraw-deposit': typeof WithdrawDepositRoute
   '/api/public/push/notify': typeof ApiPublicPushNotifyRoute
+  '/api/public/shamcash/apk': typeof ApiPublicShamcashApkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/withdraw-deposit': typeof WithdrawDepositRoute
   '/api/public/push/notify': typeof ApiPublicPushNotifyRoute
+  '/api/public/shamcash/apk': typeof ApiPublicShamcashApkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/withdraw-deposit'
     | '/api/public/push/notify'
+    | '/api/public/shamcash/apk'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/withdraw-deposit'
     | '/api/public/push/notify'
+    | '/api/public/shamcash/apk'
   id:
     | '__root__'
     | '/'
@@ -265,6 +276,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/withdraw-deposit'
     | '/api/public/push/notify'
+    | '/api/public/shamcash/apk'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   VerifyRoute: typeof VerifyRoute
   WithdrawDepositRoute: typeof WithdrawDepositRoute
   ApiPublicPushNotifyRoute: typeof ApiPublicPushNotifyRoute
+  ApiPublicShamcashApkRoute: typeof ApiPublicShamcashApkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPushNotifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/shamcash/apk': {
+      id: '/api/public/shamcash/apk'
+      path: '/api/public/shamcash/apk'
+      fullPath: '/api/public/shamcash/apk'
+      preLoaderRoute: typeof ApiPublicShamcashApkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -456,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyRoute: VerifyRoute,
   WithdrawDepositRoute: WithdrawDepositRoute,
   ApiPublicPushNotifyRoute: ApiPublicPushNotifyRoute,
+  ApiPublicShamcashApkRoute: ApiPublicShamcashApkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
