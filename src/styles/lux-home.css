@@ -369,3 +369,4 @@ html.lux-site :is(button, a, [role="button"]):focus-visible { outline: 2px solid
 @property --royal-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes royal-spin { to { --royal-a: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .lux-home .lux-btn--royal::before { animation: none; } }
+@media (max-width: 480px) { .lux-home .lux-btn--royal { font-size: 1.05rem; padding: 0 1rem; white-space: nowrap; } }
