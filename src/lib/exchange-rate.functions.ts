@@ -27,3 +27,24 @@ export const getUsdRate = createServerFn({ method: "GET" }).handler(async (): Pr
     return { rate: FALLBACK_RATE, updatedAt: "2026-10-12T00:00:00.000Z", source: "سعر احتياطي", live: false };
   }
 });
+
+/** سعر اليورو مقابل الدولار (يورو لكل دولار) لحساب سعر اليورو بالليرة. */
+export const FALLBACK_EUR_PER_USD = 0.92;
+let eurCache: { value: number; at: number } | null = null;
+
+export const getEurPerUsd = createServerFn({ method: "GET" }).handler(async (): Promise<{ eurPerUsd: number; live: boolean }> => {
+  if (eurCache && Date.now() - eurCache.at < TTL_MS) return { eurPerUsd: eurCache.value, live: true };
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/USD");
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const j = (await res.json()) as { rates?: Record<string, number> };
+    const v = Number(j.rates?.["EUR"]);
+    if (!Number.isFinite(v) || v < 0.3 || v > 2) throw new Error("parse");
+    eurCache = { value: v, at: Date.now() };
+    return { eurPerUsd: v, live: true };
+  } catch (e) {
+    console.error("eur rate fetch failed", e);
+    if (eurCache) return { eurPerUsd: eurCache.value, live: true };
+    return { eurPerUsd: FALLBACK_EUR_PER_USD, live: false };
+  }
+});

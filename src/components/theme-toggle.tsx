@@ -35,7 +35,8 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("theme-light", !isAdmin && light);
   }, [isAdmin, light]);
 
-  if (light === null || isAdmin) return null;
+  // الصفحة الرئيسية بتصميم داكن ثابت، فلا حاجة لزر تبديل الوضع هناك
+  if (light === null || isAdmin || pathname === "/") return null;
 
   const toggle = () => {
     const next = !light;

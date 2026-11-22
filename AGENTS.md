@@ -19,3 +19,6 @@
 - Notification UI (bell, devices screen, settings dialog) renders only when isPushConfigured reports VAPID keys on the server — so the site runs unchanged without them.
 - The home page owns installation through useInstall; install dialogs use a portal and links use the current origin — prevents reused prompts, offscreen sheets, and opening another project.
 - Homepage presentation uses scoped client-screen semantic tokens and the shared Button variants, including its portal CTA — preserves client identity in both themes without changing admin screens.
+
+- Homepage (src/routes/index.tsx) uses its own palette scoped to `.lux-home` in src/styles/lux-home.css and ignores the global light/dark theme — keeps the luxury look without touching other pages.
+- APK file details (url/version/size) live only in src/lib/apk.ts; an empty url makes every download button scroll to the download section instead of linking to a dead file.

@@ -1,0 +1,229 @@
+/* الصفحة الرئيسية الفاخرة — نظام ألوان مستقل ومحصور بهذا الصنف فقط؛ لا يغيّر بقية الصفحات ولا لوحة الإدارة. */
+.lux-home {
+  --lux-bg: #050b16;
+  --lux-emerald: #10b981;
+  --lux-gold: #e3c06b;
+  --background: var(--lux-bg);
+  --foreground: #f1f5f9;
+  --card: color-mix(in oklab, #ffffff 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: #0a1424;
+  --popover-foreground: var(--foreground);
+  --primary: var(--lux-emerald);
+  --primary-foreground: #03130d;
+  --accent: var(--lux-gold);
+  --accent-foreground: #1a1203;
+  --secondary: color-mix(in oklab, #ffffff 6%, transparent);
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in oklab, #ffffff 6%, transparent);
+  --muted-foreground: #a3b0c2;
+  --border: color-mix(in oklab, #ffffff 11%, transparent);
+  --input: color-mix(in oklab, #ffffff 14%, transparent);
+  --ring: var(--lux-emerald);
+  --destructive: #f87171;
+  --success: var(--lux-emerald);
+  --warning: var(--lux-gold);
+  --lux-glass: color-mix(in oklab, #ffffff 5%, transparent);
+  --lux-glass-strong: color-mix(in oklab, #ffffff 8%, transparent);
+  --lux-gold-gradient: linear-gradient(120deg, #f6e3a8 0%, #e3c06b 45%, #b8913a 100%);
+  --lux-emerald-gradient: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%);
+  --lux-shadow-emerald: 0 18px 40px -14px color-mix(in oklab, var(--lux-emerald) 65%, transparent);
+  --lux-shadow-card: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+
+  font-family: "Tajawal", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  color: var(--foreground);
+  background-color: var(--lux-bg);
+  background-image:
+    radial-gradient(60rem 36rem at 85% -8%, color-mix(in oklab, var(--lux-emerald) 20%, transparent), transparent 70%),
+    radial-gradient(50rem 32rem at 5% 18%, color-mix(in oklab, var(--lux-gold) 13%, transparent), transparent 70%),
+    radial-gradient(54rem 34rem at 80% 70%, color-mix(in oklab, var(--lux-emerald) 11%, transparent), transparent 70%),
+    radial-gradient(44rem 30rem at 10% 100%, color-mix(in oklab, var(--lux-gold) 9%, transparent), transparent 70%);
+  background-attachment: scroll;
+  letter-spacing: 0;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+.lux-home :is(h1, h2, h3, h4, .lux-heading) {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", ui-sans-serif, sans-serif;
+  letter-spacing: 0;
+}
+.lux-home :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
+.lux-home :is(section, header, footer, [class*="grid"] > *) { min-width: 0; }
+.lux-home section[id] { scroll-margin-top: 5rem; }
+.lux-home ::selection { background: color-mix(in oklab, var(--lux-emerald) 40%, transparent); }
+
+/* بطاقة زجاجية */
+.lux-glass {
+  background: var(--lux-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--lux-shadow-card), inset 0 1px 0 color-mix(in oklab, #ffffff 8%, transparent);
+}
+.lux-card {
+  position: relative;
+  border-radius: 1.25rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.lux-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklab, var(--lux-emerald) 45%, transparent);
+  background: var(--lux-glass-strong);
+  box-shadow: 0 30px 60px -28px color-mix(in oklab, var(--lux-emerald) 40%, black), inset 0 1px 0 color-mix(in oklab, #ffffff 12%, transparent);
+}
+.lux-icon-tile {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  color: var(--lux-emerald);
+  background: color-mix(in oklab, var(--lux-emerald) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--lux-emerald) 30%, transparent);
+}
+.lux-icon-tile--gold {
+  color: var(--lux-gold);
+  background: color-mix(in oklab, var(--lux-gold) 13%, transparent);
+  border-color: color-mix(in oklab, var(--lux-gold) 32%, transparent);
+}
+
+/* نص ذهبي متدرج */
+.lux-gold-text {
+  background: var(--lux-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* الأزرار */
+.lux-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 0.95rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.lux-btn:active { transform: translateY(0) scale(0.97); }
+.lux-btn:focus-visible { outline: 2px solid var(--lux-gold); outline-offset: 3px; }
+.lux-btn svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.lux-btn--primary {
+  background: var(--lux-emerald-gradient);
+  color: var(--primary-foreground);
+  box-shadow: var(--lux-shadow-emerald), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.lux-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+.lux-btn--primary:hover { transform: translateY(-3px); filter: brightness(1.07); box-shadow: 0 22px 46px -12px color-mix(in oklab, var(--lux-emerald) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.lux-btn--primary:hover::after { transform: translateX(-120%); }
+.lux-btn--ghost {
+  color: var(--foreground);
+  background: var(--lux-glass);
+  border: 1px solid color-mix(in oklab, var(--lux-gold) 40%, transparent);
+  backdrop-filter: blur(12px);
+}
+.lux-btn--ghost:hover { transform: translateY(-3px); background: color-mix(in oklab, var(--lux-gold) 12%, transparent); border-color: var(--lux-gold); }
+.lux-btn--lg { min-height: 3.5rem; padding: 0 1.8rem; font-size: 1.05rem; }
+.lux-btn--xl { min-height: 4.5rem; padding: 0 2.2rem; font-size: 1.25rem; border-radius: 1.2rem; }
+
+/* النبض حول زر التحميل الرئيسي */
+.lux-pulse { animation: lux-pulse 2.8s ease-out infinite; }
+@keyframes lux-pulse {
+  0% { box-shadow: var(--lux-shadow-emerald), 0 0 0 0 color-mix(in oklab, var(--lux-emerald) 45%, transparent); }
+  70% { box-shadow: var(--lux-shadow-emerald), 0 0 0 16px transparent; }
+  100% { box-shadow: var(--lux-shadow-emerald), 0 0 0 0 transparent; }
+}
+
+/* إدخال النموذج */
+.lux-field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  color: var(--foreground);
+  font: inherit;
+  background: color-mix(in oklab, #ffffff 4%, transparent);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+.lux-field::placeholder { color: color-mix(in oklab, var(--muted-foreground) 75%, transparent); }
+.lux-field:focus {
+  outline: none;
+  border-color: var(--lux-emerald);
+  background: color-mix(in oklab, var(--lux-emerald) 6%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--lux-emerald) 18%, transparent);
+}
+
+/* الظهور عند التمرير */
+.lux-reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--lux-delay, 0ms); }
+.lux-reveal[data-shown="true"] { opacity: 1; transform: none; }
+
+/* الهاتف العائم */
+.lux-phone-float { animation: lux-float 6s ease-in-out infinite; }
+@keyframes lux-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-14px) rotate(1.2deg); }
+}
+.lux-phone {
+  position: relative;
+  border-radius: 2.6rem;
+  padding: 0.55rem;
+  background: linear-gradient(160deg, #2a3446, #0a101b 60%, #1c2535);
+  border: 1px solid color-mix(in oklab, #ffffff 18%, transparent);
+  box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.9), 0 0 80px -20px color-mix(in oklab, var(--lux-emerald) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.lux-phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.1rem;
+  background:
+    radial-gradient(18rem 12rem at 100% 0%, color-mix(in oklab, var(--lux-emerald) 24%, transparent), transparent 70%),
+    radial-gradient(14rem 10rem at 0% 100%, color-mix(in oklab, var(--lux-gold) 14%, transparent), transparent 70%),
+    #070f1c;
+}
+.lux-phone-notch { position: absolute; top: 0.6rem; left: 50%; z-index: 2; width: 5.2rem; height: 1.3rem; transform: translateX(-50%); border-radius: 999px; background: #000; }
+.lux-bal-flash { animation: lux-bal 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes lux-bal {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.lux-glow { position: absolute; inset: auto; border-radius: 999px; filter: blur(70px); pointer-events: none; }
+
+/* قائمة العملات */
+.lux-menu {
+  transform-origin: top left;
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s;
+}
+.lux-menu[data-open="false"] { opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.95); pointer-events: none; }
+.lux-menu[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
+
+/* الدرج الجانبي للجوال */
+.lux-drawer { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.lux-drawer[data-open="false"] { transform: translateX(100%); }
+.lux-scrim { transition: opacity 0.3s ease; }
+.lux-scrim[data-open="false"] { opacity: 0; pointer-events: none; }
+
+.lux-divider { height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--lux-gold) 40%, transparent), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-reveal { opacity: 1; transform: none; transition: none; }
+  .lux-phone-float, .lux-pulse, .lux-bal-flash { animation: none; }
+  .lux-card, .lux-btn, .lux-drawer, .lux-menu { transition: none; }
+  .lux-card:hover, .lux-btn:hover { transform: none; }
+}
