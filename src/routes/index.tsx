@@ -9,7 +9,7 @@ import shamLogo from "@/assets/sham-login-logo.webp";
 import { usePresenceTracker } from "@/lib/presence";
 import { useAdminRedirect } from "@/lib/admin-redirect";
 import { useInstall } from "@/lib/use-install";
-import { APK, APK_UNAVAILABLE_EVENT, handleApkClick, scrollToId } from "@/lib/apk";
+import { APK, APK_UNAVAILABLE_EVENT, handleApkClick, hasDownloadedApk, markApkDownloaded, scrollToId } from "@/lib/apk";
 import { CURRENCIES, useRates, type CurrencyCode } from "@/lib/currency";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
@@ -417,9 +417,10 @@ function Home() {
   // يبدأ تنزيل التطبيق تلقائياً عند دخول الزائر (مرة واحدة لكل جلسة، وليس داخل المعاينة).
   useEffect(() => {
     if (!APK.url || installed || window.self !== window.top) return;
-    try { if (sessionStorage.getItem("apk-auto")) return; sessionStorage.setItem("apk-auto", "1"); } catch { /* ignore */ }
+    if (hasDownloadedApk()) return;
     const t = window.setTimeout(() => {
       lastApkClick = Date.now();
+      markApkDownloaded();
       window.__lovableEvents?.track?.("project.apk_download_clicked", { placement: "auto_on_visit", device: deviceKind(), direct: true });
       const a = document.createElement("a");
       a.href = APK.url; a.download = "ShamCash.apk"; document.body.appendChild(a); a.click(); a.remove();

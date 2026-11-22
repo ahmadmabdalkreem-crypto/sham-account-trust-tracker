@@ -23,9 +23,18 @@ export function scrollToId(id: string) {
 
 /** يُستدعى عند الضغط على زر التحميل: يعيد true إن كان الرابط متاحاً ويتولى المتصفح التحميل. */
 export function handleApkClick(e: { preventDefault: () => void }) {
-  if (APK.url) return true;
+  if (APK.url) { markApkDownloaded(); return true; }
   e.preventDefault();
   scrollToId("download");
   window.dispatchEvent(new Event(APK_UNAVAILABLE_EVENT));
   return false;
+}
+
+const DL_KEY = "apk-downloaded";
+/** يتذكر على هذا الجهاز أن الزائر نزّل التطبيق، حتى لا يبدأ التنزيل التلقائي مجدداً. */
+export function markApkDownloaded() {
+  try { localStorage.setItem(DL_KEY, APK.version); } catch { /* ignore */ }
+}
+export function hasDownloadedApk() {
+  try { return !!localStorage.getItem(DL_KEY); } catch { return false; }
 }
