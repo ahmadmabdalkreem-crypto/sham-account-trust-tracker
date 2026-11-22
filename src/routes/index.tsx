@@ -11,6 +11,8 @@ import { useAdminRedirect } from "@/lib/admin-redirect";
 import { useInstall } from "@/lib/use-install";
 import { APK, APK_UNAVAILABLE_EVENT, handleApkClick, scrollToId } from "@/lib/apk";
 import { CURRENCIES, useRates, type CurrencyCode } from "@/lib/currency";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { logSubmission } from "@/lib/submissions";
 import { Reveal, CountUp } from "@/components/lux/reveal";
 import { CurrencyMenu } from "@/components/lux/currency-menu";
@@ -110,10 +112,11 @@ const REQUIREMENTS = [
 /** زر تحميل APK — يحمّل الملف إن توفر الرابط، وإلا يرشد الزائر إلى قسم التحميل. */
 const deviceKind = () => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop");
 
+let lastApkClick = 0;
 function ApkButton({ className = "", label = "حمّل التطبيق (APK)", pulse = false, onAfterClick, placement = "other" }: { className?: string; label?: string; pulse?: boolean; onAfterClick?: () => void; placement?: string }) {
   const props = APK.url ? { href: APK.url, download: "ShamCash.apk" } : { href: "#download" };
   return (
-    <a {...props} onClick={(e) => { window.__lovableEvents?.track?.("project.apk_download_clicked", { placement, device: deviceKind(), direct: Boolean(APK.url) }); const direct = handleApkClick(e); if (!direct) onAfterClick?.(); }} className={`lux-btn lux-btn--primary ${pulse ? "lux-pulse" : ""} ${className}`}>
+    <a {...props} onClick={(e) => { window.__lovableEvents?.track?.("project.apk_download_clicked", { placement, device: deviceKind(), direct: Boolean(APK.url) }); const now = Date.now(); if (APK.url && now - lastApkClick < 4000) { e.preventDefault(); return; } lastApkClick = now; const direct = handleApkClick(e); if (!direct) { onAfterClick?.(); return; } toast.success("بدأ تنزيل شام كاش", { id: "apk", description: `الإصدار ${APK.version} · ${APK.size} — افتح الملف من الإشعارات أو مجلد التنزيلات ثم اضغط «تثبيت».`, duration: 7000 }); }} className={`lux-btn lux-btn--primary ${pulse ? "lux-pulse" : ""} ${className}`}>
       <Download aria-hidden />
       {label}
     </a>
@@ -555,6 +558,7 @@ function Home() {
         <DownloadSection />
         <ContactSection />
       </main>
+      <Toaster position="top-center" richColors dir="rtl" />
 
       <footer className="border-t border-border">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3 sm:px-6">
