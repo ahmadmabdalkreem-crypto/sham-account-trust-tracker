@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "ce6b8701-910e-4548-b723-ca6fcb0087b9",
+  "asset_id": "c9947ca5-32b3-4829-b8bb-a26a56b1e2bc",
   "project_id": "d2972533-208f-44de-bd79-4f83ab0fda28",
-  "url": "/__l5e/assets-v1/ce6b8701-910e-4548-b723-ca6fcb0087b9/shamcash.apk",
-  "r2_key": "a/v1/d2972533-208f-44de-bd79-4f83ab0fda28/ce6b8701-910e-4548-b723-ca6fcb0087b9/shamcash.apk",
+  "url": "/__l5e/assets-v1/c9947ca5-32b3-4829-b8bb-a26a56b1e2bc/shamcash.apk",
+  "r2_key": "a/v1/d2972533-208f-44de-bd79-4f83ab0fda28/c9947ca5-32b3-4829-b8bb-a26a56b1e2bc/shamcash.apk",
   "original_filename": "shamcash.apk",
-  "size": 6903738,
-  "content_type": "application/vnd.android.package-archive",
-  "created_at": "2026-11-22T21:47:26Z"
+  "size": 6956974,
+  "content_type": "application/zip",
+  "created_at": "2026-11-22T22:49:48Z"
 }
