@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 - Supervisor↔client chat lives in chat_* tables with no public RLS policies; all access goes through src/lib/chat.functions.ts (admin cookie gate / client session id) — keeps chats invisible to anyone else.
 - Chat feature flag is chat_settings.supervisor_client_chat_enabled; UI must hide entirely when false — so the site runs unchanged without it.
-- Light theme (html.theme-light) applies to all client pages except admin paths; admin screens are dark-only designs.
+- All client pages share the homepage's dark identity via html.lux-site (set by themeInitScript/ThemeToggle, overrides in src/styles/lux-home.css); admin and wallet paths are excluded and the light theme is retired — one consistent brand across the site.
 
 - Exchange rate is fetched server-side in a server function with in-memory cache and a fallback value — keeps the page working if the source is down.
 

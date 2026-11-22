@@ -1,5 +1,6 @@
 /* الصفحة الرئيسية الفاخرة — نظام ألوان مستقل ومحصور بهذا الصنف فقط؛ لا يغيّر بقية الصفحات ولا لوحة الإدارة. */
-.lux-home {
+.lux-home,
+html.lux-site body {
   --lux-bg: #050b16;
   --lux-emerald: #10b981;
   --lux-gold: #e3c06b;
@@ -43,14 +44,15 @@
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
-.lux-home :is(h1, h2, h3, h4, .lux-heading) {
+.lux-home :is(h1, h2, h3, h4, .lux-heading),
+html.lux-site body :is(h1, h2, h3, h4) {
   font-family: "IBM Plex Sans Arabic", "Tajawal", ui-sans-serif, sans-serif;
   letter-spacing: 0;
 }
 .lux-home :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
 .lux-home :is(section, header, footer, [class*="grid"] > *) { min-width: 0; }
 .lux-home section[id] { scroll-margin-top: 5rem; }
-.lux-home ::selection { background: color-mix(in oklab, var(--lux-emerald) 40%, transparent); }
+.lux-home ::selection, html.lux-site ::selection { background: color-mix(in oklab, var(--lux-emerald) 40%, transparent); }
 
 /* بطاقة زجاجية */
 .lux-glass {
@@ -243,4 +245,76 @@
 
 @media (max-width: 639px) {
   .lux-btn--lg { padding: 0.6rem 1.1rem; font-size: 1rem; }
+}
+
+html.lux-site { background-color: #050b16; color-scheme: dark; }
+html.lux-site body { min-height: 100dvh; }
+
+/* هوية موحدة لكل صفحات العملاء: نفس ألوان وتدرجات الصفحة الرئيسية */
+html.lux-site body {
+  --primary-glow: #34d399;
+  --brand-deep: var(--lux-bg);
+  --brand-soft: #0a1424;
+  --info: #34d399;
+  --gradient-brand: linear-gradient(135deg, #34d399 0%, #10b981 50%, #c9a24f 100%);
+  --gradient-hero:
+    radial-gradient(circle at 85% 0%, color-mix(in oklab, var(--lux-emerald) 24%, transparent), transparent 60%),
+    radial-gradient(circle at 10% 20%, color-mix(in oklab, var(--lux-gold) 14%, transparent), transparent 60%);
+  --shadow-glow: var(--lux-shadow-emerald);
+  --shadow-card: var(--lux-shadow-card);
+  --chart-1: #10b981;
+  --chart-2: #e3c06b;
+  --chart-3: #059669;
+  background-attachment: fixed;
+}
+
+/* إعادة تلوين قوالب الصفحات الداخلية بالهوية الجديدة (زمردي + ذهبي على كحلي عميق) */
+html.lux-site :is(.home-v3, .app-plain) {
+  --sc-navy-deep: #050b16;
+  --sc-navy: #07101e;
+  --sc-navy-soft: #0c1a2b;
+  --sc-emerald: #10b981;
+  --sc-emerald-deep: #059669;
+  --sc-blue: #0b5f4a;
+  --sc-blue-deep: #08473a;
+  --h-teal: #10b981;
+  --h-blue: #0b5f4a;
+}
+html.lux-site .brand-v4 {
+  --b4-teal: #10b981;
+  --b4-blue: #059669;
+  --b4-border: color-mix(in srgb, #e3c06b 30%, transparent);
+  background:
+    radial-gradient(60rem 30rem at 85% -8%, color-mix(in oklab, #10b981 20%, transparent), transparent 70%),
+    radial-gradient(40rem 26rem at 5% 18%, color-mix(in oklab, #e3c06b 12%, transparent), transparent 70%),
+    #050b16 !important;
+}
+html.lux-site body:has(.brand-v4) { background: #050b16; }
+html.lux-site .brand-v4 :is(h1, h2, h3) { font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif; }
+html.lux-site .brand-v4 .glass-premium {
+  background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.025)) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+}
+html.lux-site .brand-v4 .glass-premium::before { background: linear-gradient(90deg, transparent, #10b981, #e3c06b, transparent); }
+html.lux-site .brand-v4 :is(input.glass-field, .app-field) { background: rgba(255,255,255,.05) !important; }
+html.lux-site .brand-v4 :is(.btn-brand, .btn-primary-glow) {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%) !important;
+  color: #03130d !important;
+  box-shadow: 0 18px 40px -14px color-mix(in oklab, #10b981 65%, transparent), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+
+/* صفحات الدخول والبيانات */
+html.lux-site .login-v5 {
+  background:
+    radial-gradient(40rem 26rem at 85% -5%, color-mix(in oklab, #10b981 18%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 5% 25%, color-mix(in oklab, #e3c06b 10%, transparent), transparent 70%),
+    #050b16;
+}
+html.lux-site .login-v5 .login-field { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+html.lux-site .login-v5 .login-field:focus { background: rgba(255,255,255,.09); border-color: #10b981; }
+html.lux-site .login-v5 .app-field:focus { box-shadow: 0 0 0 2px color-mix(in oklab, #10b981 55%, transparent); }
+html.lux-site .login-cta:not(.login-cta-waiting) {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%) !important;
+  color: #03130d !important;
+  box-shadow: 0 18px 40px -14px color-mix(in oklab, #10b981 65%, transparent) !important;
 }
