@@ -309,11 +309,32 @@ function DownloadSection() {
               </div>
             </div>
           </div>
+          <div className="relative mt-8 border-t border-border pt-8">
+            <h4 className="lux-heading text-center text-lg font-bold lg:text-right">خطوات التثبيت بعد التحميل</h4>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {INSTALL_STEPS.map((step, i) => (
+                <li key={step.t} className="flex items-start gap-3 rounded-2xl border border-border bg-secondary/60 p-4">
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary ring-1 ring-primary/40">{i + 1}</span>
+                  <div>
+                    <p className="text-sm font-bold">{step.t}</p>
+                    <p className="mt-1 text-xs leading-6 text-muted-foreground">{step.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Reveal>
     </section>
   );
 }
+
+const INSTALL_STEPS = [
+  { t: "افتح الملف", d: "بعد انتهاء التحميل افتح ملف shamcash.apk من الإشعارات أو من مجلد التنزيلات." },
+  { t: "اسمح بالتثبيت", d: "إذا ظهرت رسالة «مصادر غير معروفة» اضغط «الإعدادات» ثم فعّل «السماح من هذا المصدر»." },
+  { t: "اضغط تثبيت", d: "ارجع إلى الملف واضغط «تثبيت» وانتظر حتى ينتهي خلال ثوانٍ." },
+  { t: "افتح التطبيق", d: "اضغط «فتح» وابدأ بتوثيق حسابك." },
+];
 
 function ContactSection() {
   const [name, setName] = useState("");
