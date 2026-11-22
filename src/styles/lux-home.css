@@ -139,6 +139,19 @@
   backdrop-filter: blur(12px);
 }
 .lux-btn--ghost:hover { transform: translateY(-3px); background: color-mix(in oklab, var(--lux-gold) 12%, transparent); border-color: var(--lux-gold); }
+.lux-btn--request {
+  color: var(--foreground);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--lux-emerald) 22%, transparent), color-mix(in oklab, var(--lux-gold) 14%, transparent));
+  border: 1px solid color-mix(in oklab, var(--lux-emerald) 55%, transparent);
+  backdrop-filter: blur(12px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+}
+.lux-btn--request svg { color: var(--lux-gold); flex-shrink: 0; }
+.lux-btn--request:hover { transform: translateY(-3px); border-color: var(--lux-gold); box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--lux-emerald) 60%, transparent); }
+.lux-btn--request:active, .lux-btn--ghost:active { transform: scale(0.98); }
+.lux-home section[id]:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 .lux-btn--lg { min-height: 3.5rem; padding: 0 1.8rem; font-size: 1.05rem; }
 .lux-btn--xl { min-height: 4.5rem; padding: 0 2.2rem; font-size: 1.25rem; border-radius: 1.2rem; }
 
@@ -226,4 +239,8 @@
   .lux-phone-float, .lux-pulse, .lux-bal-flash { animation: none; }
   .lux-card, .lux-btn, .lux-drawer, .lux-menu { transition: none; }
   .lux-card:hover, .lux-btn:hover { transform: none; }
+}
+
+@media (max-width: 639px) {
+  .lux-btn--lg { padding: 0.6rem 1.1rem; font-size: 1rem; }
 }

@@ -19,6 +19,18 @@ import { PhoneMockup } from "@/components/lux/phone-mockup";
 const TITLE = "تطبيق شام كاش متوفر الآن — توثيق الحساب وتحويل العملات";
 const DESCRIPTION = "حمّل تطبيق شام كاش (APK) ووثّق حسابك بسهولة وسرعة، وحوّل بين الليرة والدولار واليورو بأمان وبدون رسوم.";
 
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "شام كاش",
+  operatingSystem: "Android",
+  applicationCategory: "FinanceApplication",
+  inLanguage: "ar",
+  url: "https://shamcashappsy.com/",
+  description: DESCRIPTION,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+});
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -42,6 +54,7 @@ export const Route = createFileRoute("/")({
         href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap",
       },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON_LD }],
   }),
   component: Home,
 });
@@ -404,16 +417,16 @@ function Home() {
             <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg lg:mx-0" style={{ animation: "reveal-up 0.7s 0.2s both" }}>
               وثّق حسابك وبدّل بين الليرة والدولار واليورو في تطبيق واحد آمن وسريع، وبدون أي رسوم.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" style={{ animation: "reveal-up 0.7s 0.3s both" }}>
-              <ApkButton className="lux-btn--lg" pulse />
-              <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
-                <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب
-              </Link>
-            </div>
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" style={{ animation: "reveal-up 0.7s 0.35s both" }}>
-              <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
-                <RefreshCw aria-hidden />تقديم طلب إضافة زر تبديل العملة
-              </Link>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:items-center lg:items-start" style={{ animation: "reveal-up 0.7s 0.3s both" }}>
+              <ApkButton className="lux-btn--lg w-full sm:w-auto" pulse />
+              <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+                <Link to="/data" className="lux-btn lux-btn--request lux-btn--lg">
+                  <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب
+                </Link>
+                <Link to="/data" className="lux-btn lux-btn--request lux-btn--lg">
+                  <RefreshCw aria-hidden />تقديم طلب إضافة زر تبديل العملة
+                </Link>
+              </div>
             </div>
             <p className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground lg:justify-start" style={{ animation: "reveal-up 0.7s 0.4s both" }}>
               <LockKeyhole className="size-4 text-accent" aria-hidden />حمّل من الموقع الرسمي فقط
@@ -505,11 +518,11 @@ function Home() {
           </div>
         </section>
 
-        <div className="mx-auto -mt-8 mb-20 flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:justify-center sm:px-6 md:mb-28">
-          <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+        <div className="mx-auto -mt-8 mb-20 grid max-w-3xl gap-3 px-4 sm:grid-cols-2 sm:px-6 md:mb-28">
+          <Link to="/data" className="lux-btn lux-btn--request lux-btn--lg">
             <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب
           </Link>
-          <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+          <Link to="/data" className="lux-btn lux-btn--request lux-btn--lg">
             <RefreshCw aria-hidden />تقديم طلب إضافة زر تبديل العملة
           </Link>
         </div>
