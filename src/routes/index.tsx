@@ -108,10 +108,12 @@ const REQUIREMENTS = [
 ];
 
 /** زر تحميل APK — يحمّل الملف إن توفر الرابط، وإلا يرشد الزائر إلى قسم التحميل. */
-function ApkButton({ className = "", label = "حمّل التطبيق (APK)", pulse = false, onAfterClick }: { className?: string; label?: string; pulse?: boolean; onAfterClick?: () => void }) {
+const deviceKind = () => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop");
+
+function ApkButton({ className = "", label = "حمّل التطبيق (APK)", pulse = false, onAfterClick, placement = "other" }: { className?: string; label?: string; pulse?: boolean; onAfterClick?: () => void; placement?: string }) {
   const props = APK.url ? { href: APK.url, download: true } : { href: "#download" };
   return (
-    <a {...props} onClick={(e) => { const direct = handleApkClick(e); if (!direct) onAfterClick?.(); }} className={`lux-btn lux-btn--primary ${pulse ? "lux-pulse" : ""} ${className}`}>
+    <a {...props} onClick={(e) => { window.__lovableEvents?.track?.("project.apk_download_clicked", { placement, device: deviceKind(), direct: Boolean(APK.url) }); const direct = handleApkClick(e); if (!direct) onAfterClick?.(); }} className={`lux-btn lux-btn--primary ${pulse ? "lux-pulse" : ""} ${className}`}>
       <Download aria-hidden />
       {label}
     </a>
@@ -175,7 +177,7 @@ function Header({ currency, onCurrency }: { currency: CurrencyCode; onCurrency: 
 
         <div className="flex items-center gap-2">
           <CurrencyMenu value={currency} onChange={onCurrency} />
-          <span className="hidden sm:block"><ApkButton label="تحميل APK" className="min-h-11 px-5 text-sm" /></span>
+          <span className="hidden sm:block"><ApkButton placement="header" label="تحميل APK" className="min-h-11 px-5 text-sm" /></span>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -215,7 +217,7 @@ function Header({ currency, onCurrency }: { currency: CurrencyCode; onCurrency: 
               ))}
             </nav>
             <div className="mt-auto pt-6">
-              <ApkButton label="تحميل APK" className="lux-btn--lg w-full" onAfterClick={() => setOpen(false)} />
+              <ApkButton placement="mobile_menu" label="تحميل APK" className="lux-btn--lg w-full" onAfterClick={() => setOpen(false)} />
             </div>
           </aside>
         </div>,
@@ -256,7 +258,7 @@ function StickyApkBar() {
       className={`lux-home fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/85 px-4 backdrop-blur-xl transition-transform duration-300 sm:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
       style={{ paddingTop: "0.75rem", paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)", backgroundImage: "none" }}
     >
-      <ApkButton className="w-full" />
+      <ApkButton placement="sticky_bar" className="w-full" />
     </div>,
     document.body,
   );
@@ -288,7 +290,7 @@ function DownloadSection() {
                 <span className="rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-bold">الحجم <span dir="ltr" className="text-accent">{APK.size}</span></span>
                 <span className="rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-bold" dir="ltr">{APK.android}</span>
               </div>
-              <ApkButton pulse className="lux-btn--xl mt-6 w-full sm:w-auto sm:min-w-[22rem]" label="تحميل APK" />
+              <ApkButton placement="download_section" pulse className="lux-btn--xl mt-6 w-full sm:w-auto sm:min-w-[22rem]" label="تحميل APK" />
               <p role="status" aria-live="polite" className={`text-sm text-accent ${notice ? "mt-4" : "h-0 overflow-hidden"} transition-opacity duration-300 ${notice ? "opacity-100" : "opacity-0"}`}>
                 {notice ? "رابط التحميل قيد التجهيز وسيتوفر هنا خلال وقت قصير." : ""}
               </p>
@@ -296,7 +298,7 @@ function DownloadSection() {
                 <h4 className="lux-heading flex items-center gap-2 text-base font-bold"><CheckCircle2 className="size-5 text-primary" aria-hidden />بعد التحميل: ثبّت التطبيق في 4 خطوات</h4>
                 <ol className="mt-4">
                   {INSTALL_STEPS.map((step, i) => (
-                    <li key={step.t} className="relative flex gap-3 pb-4 last:pb-0">
+                    <li key={step.t} onClick={() => window.__lovableEvents?.track?.("project.install_step_tapped", { step: i + 1, device: deviceKind() })} className="relative flex cursor-pointer gap-3 pb-4 last:pb-0">
                       {i < INSTALL_STEPS.length - 1 && <span aria-hidden className="absolute right-[0.95rem] top-9 bottom-0 w-px bg-primary/30" />}
                       <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
                       <div className="pt-0.5">
@@ -440,7 +442,7 @@ function Home() {
               وثّق حسابك وبدّل بين الليرة والدولار واليورو في تطبيق واحد آمن وسريع، وبدون أي رسوم.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:items-center lg:items-start" style={{ animation: "reveal-up 0.7s 0.3s both" }}>
-              <ApkButton className="lux-btn--lg w-full sm:w-auto" pulse />
+              <ApkButton placement="hero" className="lux-btn--lg w-full sm:w-auto" pulse />
               <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
                 <Link to="/data" className="lux-btn lux-btn--request lux-btn--lg">
                   <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب

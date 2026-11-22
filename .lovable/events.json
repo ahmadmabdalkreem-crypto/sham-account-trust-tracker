@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.apk_download_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor tapped a Download APK button.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "placement",
+          "device"
+        ],
+        "properties": {
+          "placement": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ]
+          },
+          "direct": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "project.install_step_tapped": {
+      "event_schema_version": 1,
+      "description": "A visitor tapped one of the numbered APK install steps in the download section.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "device"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
