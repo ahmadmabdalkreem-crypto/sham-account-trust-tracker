@@ -275,7 +275,7 @@ function DownloadSection() {
     <section id="download" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <Reveal><SectionTitle kicker="التحميل" title="حمّل تطبيق شام كاش" gold="الآن" /></Reveal>
       <Reveal>
-        <div className="lux-glass relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
+        <div className="lux-glass relative overflow-hidden rounded-[2rem] p-4 sm:p-10">
           <span aria-hidden className="lux-glow -left-20 -top-20 size-72 bg-primary/25" />
           <span aria-hidden className="lux-glow -bottom-24 -right-16 size-72 bg-accent/15" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
@@ -288,10 +288,25 @@ function DownloadSection() {
                 <span className="rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-bold">الحجم <span dir="ltr" className="text-accent">{APK.size}</span></span>
                 <span className="rounded-full border border-border bg-secondary px-4 py-1.5 text-sm font-bold" dir="ltr">{APK.android}</span>
               </div>
-              <ApkButton pulse className="lux-btn--xl mt-8 w-full sm:w-auto sm:min-w-[22rem]" label="تحميل APK" />
-              <p role="status" aria-live="polite" className={`mt-4 min-h-6 text-sm text-accent transition-opacity duration-300 ${notice ? "opacity-100" : "opacity-0"}`}>
+              <ApkButton pulse className="lux-btn--xl mt-6 w-full sm:w-auto sm:min-w-[22rem]" label="تحميل APK" />
+              <p role="status" aria-live="polite" className={`text-sm text-accent ${notice ? "mt-4" : "h-0 overflow-hidden"} transition-opacity duration-300 ${notice ? "opacity-100" : "opacity-0"}`}>
                 {notice ? "رابط التحميل قيد التجهيز وسيتوفر هنا خلال وقت قصير." : ""}
               </p>
+              <div className="mt-6 rounded-2xl border border-primary/30 bg-primary/5 p-4 text-right sm:p-5">
+                <h4 className="lux-heading flex items-center gap-2 text-base font-bold"><CheckCircle2 className="size-5 text-primary" aria-hidden />بعد التحميل: ثبّت التطبيق في 4 خطوات</h4>
+                <ol className="mt-4">
+                  {INSTALL_STEPS.map((step, i) => (
+                    <li key={step.t} className="relative flex gap-3 pb-4 last:pb-0">
+                      {i < INSTALL_STEPS.length - 1 && <span aria-hidden className="absolute right-[0.95rem] top-9 bottom-0 w-px bg-primary/30" />}
+                      <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+                      <div className="pt-0.5">
+                        <p className="text-[0.95rem] font-bold leading-7">{step.t}</p>
+                        <p className="text-sm leading-7 text-muted-foreground">{step.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -308,20 +323,6 @@ function DownloadSection() {
                 <p className="mt-2 text-sm leading-7 text-foreground/90">حمّل التطبيق من هذا الموقع الرسمي فقط. لا تشارك كلمة المرور أو رمز التحقق مع أي شخص، فلن يطلبهما منك فريقنا أبداً.</p>
               </div>
             </div>
-          </div>
-          <div className="relative mt-8 border-t border-border pt-8">
-            <h4 className="lux-heading text-center text-lg font-bold lg:text-right">خطوات التثبيت بعد التحميل</h4>
-            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {INSTALL_STEPS.map((step, i) => (
-                <li key={step.t} className="flex items-start gap-3 rounded-2xl border border-border bg-secondary/60 p-4">
-                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary ring-1 ring-primary/40">{i + 1}</span>
-                  <div>
-                    <p className="text-sm font-bold">{step.t}</p>
-                    <p className="mt-1 text-xs leading-6 text-muted-foreground">{step.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </Reveal>
