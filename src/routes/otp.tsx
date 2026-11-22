@@ -288,7 +288,7 @@ function OtpPage() {
       <div className="flex flex-col items-center text-center">
         <div className="relative mb-5">
           <div className="absolute inset-0 scale-150 rounded-full bg-accent/25 blur-2xl" aria-hidden="true" />
-          <div className="relative grid size-16 rotate-3 place-items-center rounded-2xl bg-gradient-to-br from-[oklch(0.72_0.13_235)] to-[oklch(0.72_0.13_235)] shadow-xl shadow-[oklch(0.72_0.13_235)]/20">
+          <div className="relative grid size-16 rotate-3 place-items-center rounded-2xl bg-gradient-to-br from-[oklch(0.7_0.15_163)] to-[oklch(0.7_0.15_163)] shadow-xl shadow-[oklch(0.7_0.15_163)]/20">
             <Smartphone className="-rotate-3 size-8 text-white" strokeWidth={2} />
           </div>
         </div>
@@ -346,7 +346,7 @@ function OtpPage() {
                 <InputOTPSlot
                   key={i}
                   index={i}
-                  className={`h-13 w-11 min-[380px]:h-14 min-[380px]:w-12 rounded-xl bg-white/5 text-xl font-bold text-white shadow-inner ring-1 ring-white/20 first:rounded-xl last:rounded-xl focus:ring-2 focus:ring-[oklch(0.72_0.13_235)]/60 sm:h-14 sm:w-12 ${error ? "field-error" : ""}`}
+                  className={`h-13 w-11 min-[380px]:h-14 min-[380px]:w-12 rounded-xl bg-white/5 text-xl font-bold text-white shadow-inner ring-1 ring-white/20 first:rounded-xl last:rounded-xl focus:ring-2 focus:ring-[oklch(0.7_0.15_163)]/60 sm:h-14 sm:w-12 ${error ? "field-error" : ""}`}
                 />
               ))}
             </InputOTPGroup>
@@ -387,7 +387,7 @@ function OtpPage() {
         <button
           type="submit"
           disabled={loading || expiry === 0 || code.length < 6}
-          className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-gradient-to-l from-[oklch(0.72_0.13_235)] to-[oklch(0.6_0.17_262)] px-5 text-base font-bold text-white shadow-[0_12px_30px_-10px_oklch(0.72_0.13_235/0.5)] transition-all duration-300 hover:shadow-[0_14px_40px_-10px_oklch(0.72_0.13_235/0.7)] active:scale-[0.985] disabled:opacity-60 disabled:shadow-none"
+          className="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-gradient-to-l from-[oklch(0.7_0.15_163)] to-[oklch(0.6_0.13_163)] px-5 text-base font-bold text-white shadow-[0_12px_30px_-10px_oklch(0.72_0.13_235/0.5)] transition-all duration-300 hover:shadow-[0_14px_40px_-10px_oklch(0.72_0.13_235/0.7)] active:scale-[0.985] disabled:opacity-60 disabled:shadow-none"
         >
           {loading ? (
             <Loader2 className="size-5 animate-spin" />

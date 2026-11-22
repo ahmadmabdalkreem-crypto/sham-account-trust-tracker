@@ -37,7 +37,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 const fieldClass = "app-field " +
-  "w-full rounded-[1.75rem] login-field py-5 pr-14 pl-12 text-base font-medium text-white outline-none transition-colors placeholder:text-white/55 focus:bg-white/[0.12] focus:ring-2 focus:ring-[oklch(0.72_0.13_235)]/40";
+  "w-full rounded-[1.75rem] login-field py-5 pr-14 pl-12 text-base font-medium text-white outline-none transition-colors placeholder:text-white/55 focus:bg-white/[0.12] focus:ring-2 focus:ring-[oklch(0.7_0.15_163)]/40";
 
 function AuthPage() {
   usePresenceTracker({ page: "/auth" });
