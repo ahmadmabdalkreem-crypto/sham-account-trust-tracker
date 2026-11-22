@@ -220,7 +220,6 @@ async function fetchAll<T>(
     out.push(...rows);
     if (rows.length === 0) break;
     from += rows.length;
-    if (out.length > 500_000) break; // صمّام أمان
   }
   return out;
 }

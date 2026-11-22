@@ -107,7 +107,7 @@ function readQueue(): Queued[] {
   try { return JSON.parse(window.localStorage.getItem(QUEUE_KEY) ?? "[]") as Queued[]; } catch { return []; }
 }
 function writeQueue(q: Queued[]) {
-  try { window.localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-50))); } catch { /* ignore */ }
+  try { window.localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch { /* ignore */ }
 }
 
 async function sendOne(row: Queued): Promise<boolean> {
