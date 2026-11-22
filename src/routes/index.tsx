@@ -442,7 +442,7 @@ function Home() {
               وثّق حسابك وبدّل بين الليرة والدولار واليورو في تطبيق واحد آمن وسريع، وبدون أي رسوم.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:items-center lg:items-start" style={{ animation: "reveal-up 0.7s 0.3s both" }}>
-              <ApkButton placement="hero" label="تحميل شام كاش أحدث نسخة" className="lux-btn--xl w-full sm:w-auto sm:min-w-[22rem]" pulse />
+              <ApkButton placement="hero" label="تحميل شام كاش أحدث نسخة" className="lux-btn--xl lux-btn--royal w-full sm:w-auto sm:min-w-[22rem]" pulse />
               <p className="text-center text-xs text-muted-foreground lg:text-start">أندرويد · تحميل مباشر وآمن من الموقع الرسمي</p>
               <div className="mt-2 grid w-full gap-2 sm:w-auto sm:grid-cols-2">
                 <Link to="/data" className="lux-btn lux-btn--request lux-btn--sm">

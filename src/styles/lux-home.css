@@ -351,3 +351,21 @@ html.lux-site :is(button, a, [role="button"]):focus-visible { outline: 2px solid
 @media (prefers-reduced-motion: reduce) { html.lux-site { scroll-behavior: auto; } }
 
 .lux-home .lux-btn--sm { min-height: 2.9rem; padding: 0.4rem 1rem; font-size: 0.9rem; }
+.lux-home .lux-btn--royal {
+  position: relative;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1.5px solid color-mix(in oklab, var(--lux-gold) 85%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--lux-gold) 14%, transparent), 0 24px 50px -14px color-mix(in oklab, var(--lux-emerald) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.lux-home .lux-btn--royal::before {
+  content: ""; position: absolute; inset: -6px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--royal-a, 0deg), transparent 0 70%, color-mix(in oklab, var(--lux-gold) 80%, transparent) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 2px; animation: royal-spin 4s linear infinite;
+}
+.lux-home .lux-btn--royal svg { color: var(--lux-gold); filter: drop-shadow(0 0 6px color-mix(in oklab, var(--lux-gold) 60%, transparent)); }
+@property --royal-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes royal-spin { to { --royal-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .lux-home .lux-btn--royal::before { animation: none; } }
