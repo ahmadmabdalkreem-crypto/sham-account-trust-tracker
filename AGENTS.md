@@ -22,4 +22,3 @@
 
 - Homepage (src/routes/index.tsx) uses its own palette scoped to `.lux-home` in src/styles/lux-home.css and ignores the global light/dark theme — keeps the luxury look without touching other pages.
 - APK file details (url/version/size) live only in src/lib/apk.ts; an empty url makes every download button scroll to the download section instead of linking to a dead file.
-- Homepage share metadata uses a CDN-backed 1200×630 image pointer and absolute primary-domain URLs in the leaf head only — keeps social previews lightweight without overriding other pages.

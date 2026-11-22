@@ -6,7 +6,6 @@ import {
   Landmark, LockKeyhole, Menu, RefreshCw, Send, ShieldCheck, Smartphone, Sparkles, UserRound, X, Zap,
 } from "lucide-react";
 import shamLogo from "@/assets/sham-login-logo.webp";
-import shareImage from "@/assets/shamcash-share.jpg.asset.json";
 import { usePresenceTracker } from "@/lib/presence";
 import { useAdminRedirect } from "@/lib/admin-redirect";
 import { useInstall } from "@/lib/use-install";
@@ -21,7 +20,6 @@ import { PhoneMockup } from "@/components/lux/phone-mockup";
 
 const TITLE = "تطبيق شام كاش متوفر الآن — توثيق الحساب وتحويل العملات";
 const DESCRIPTION = "حمّل تطبيق شام كاش (APK) ووثّق حسابك بسهولة وسرعة، وحوّل بين الليرة والدولار واليورو بأمان وبدون رسوم.";
-const SHARE_IMAGE_URL = new URL(shareImage.url, "https://officsyria.com").href;
 
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -43,20 +41,15 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://officsyria.com/" },
-      { property: "og:image", content: SHARE_IMAGE_URL },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "شام كاش — تحميل التطبيق، أحدث نسخة" },
+      { property: "og:url", content: "https://shamcashappsy.com/" },
       { property: "og:site_name", content: "شام كاش سوريا" },
       { property: "og:locale", content: "ar_SY" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: SHARE_IMAGE_URL },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
-      { rel: "canonical", href: "https://officsyria.com/" },
+      { rel: "canonical", href: "https://shamcashappsy.com/" },
       { rel: "preload", as: "image", href: shamLogo, fetchPriority: "high" },
       {
         rel: "stylesheet",
