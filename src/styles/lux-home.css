@@ -349,3 +349,5 @@ html.lux-site :is(button, a, [role="button"]):focus-visible { outline: 2px solid
   html.lux-site body { padding-bottom: env(safe-area-inset-bottom); }
 }
 @media (prefers-reduced-motion: reduce) { html.lux-site { scroll-behavior: auto; } }
+
+.lux-home .lux-btn--sm { min-height: 2.9rem; padding: 0.4rem 1rem; font-size: 0.9rem; }
