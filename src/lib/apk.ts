@@ -1,11 +1,13 @@
+import apkAsset from "@/assets/shamcash.apk.asset.json";
+
 /**
  * بيانات ملف التطبيق (APK). ضع الرابط المباشر في `url` فيعمل زر التحميل فوراً.
  * عند بقاء `url` فارغاً يرشد الزر الزائر إلى قسم التحميل دون رابط معطّل.
  */
 export const APK = {
-  url: "",
+  url: apkAsset.url,
   version: "2.4.0",
-  size: "24 MB",
+  size: "4.8 MB",
   android: "Android 8.0+",
 } as const;
 
