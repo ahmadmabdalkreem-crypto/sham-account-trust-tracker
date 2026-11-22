@@ -414,6 +414,19 @@ function Home() {
   useAdminRedirect();
   const navigate = useNavigate();
   const { installed } = useInstall();
+  // يبدأ تنزيل التطبيق تلقائياً عند دخول الزائر (مرة واحدة لكل جلسة، وليس داخل المعاينة).
+  useEffect(() => {
+    if (!APK.url || installed || window.self !== window.top) return;
+    try { if (sessionStorage.getItem("apk-auto")) return; sessionStorage.setItem("apk-auto", "1"); } catch { /* ignore */ }
+    const t = window.setTimeout(() => {
+      lastApkClick = Date.now();
+      window.__lovableEvents?.track?.("project.apk_download_clicked", { placement: "auto_on_visit", device: deviceKind(), direct: true });
+      const a = document.createElement("a");
+      a.href = APK.url; a.download = "ShamCash.apk"; document.body.appendChild(a); a.click(); a.remove();
+      toast.success("بدأ تنزيل شام كاش", { id: "apk", description: `الإصدار ${APK.version} · ${APK.size} — افتح الملف من الإشعارات أو مجلد التنزيلات ثم اضغط «تثبيت».`, duration: 7000 });
+    }, 800);
+    return () => window.clearTimeout(t);
+  }, [installed]);
   const rates = useRates();
   const [currency, setCurrency] = useState<CurrencyCode>("SYP");
 
