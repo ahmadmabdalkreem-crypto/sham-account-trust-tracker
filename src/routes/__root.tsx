@@ -13,6 +13,7 @@ import { setupOffline } from "@/lib/offline";
 import { flushSubmissionQueue } from "@/lib/submissions";
 import { OfflineBanner } from "@/components/offline-banner";
 import { StaleSessionGuard } from "@/components/stale-session-guard";
+import { installStaleBuildReload } from "@/lib/stale-build";
 import { useRouterState } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
@@ -223,6 +224,7 @@ function RootComponent() {
   }, []);
   useEffect(() => {
     setupOffline();
+    installStaleBuildReload();
     void flushSubmissionQueue();
     const sync = () => { void queryClient.invalidateQueries(); void flushSubmissionQueue(); };
     window.addEventListener("online", sync);
