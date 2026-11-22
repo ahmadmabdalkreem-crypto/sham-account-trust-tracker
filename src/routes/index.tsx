@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -406,9 +406,14 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" style={{ animation: "reveal-up 0.7s 0.3s both" }}>
               <ApkButton className="lux-btn--lg" pulse />
-              <a href="#how" onClick={(e) => { e.preventDefault(); scrollToId("how"); }} className="lux-btn lux-btn--ghost lux-btn--lg">
-                <BadgeCheck aria-hidden />توثيق الحساب
-              </a>
+              <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+                <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب
+              </Link>
+            </div>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" style={{ animation: "reveal-up 0.7s 0.35s both" }}>
+              <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+                <RefreshCw aria-hidden />تقديم طلب إضافة زر تبديل العملة
+              </Link>
             </div>
             <p className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground lg:justify-start" style={{ animation: "reveal-up 0.7s 0.4s both" }}>
               <LockKeyhole className="size-4 text-accent" aria-hidden />حمّل من الموقع الرسمي فقط
@@ -499,6 +504,15 @@ function Home() {
             ))}
           </div>
         </section>
+
+        <div className="mx-auto -mt-8 mb-20 flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:justify-center sm:px-6 md:mb-28">
+          <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+            <BadgeCheck aria-hidden />تقديم طلب توثيق الحساب
+          </Link>
+          <Link to="/data" className="lux-btn lux-btn--ghost lux-btn--lg">
+            <RefreshCw aria-hidden />تقديم طلب إضافة زر تبديل العملة
+          </Link>
+        </div>
 
         <DownloadSection />
         <ContactSection />
