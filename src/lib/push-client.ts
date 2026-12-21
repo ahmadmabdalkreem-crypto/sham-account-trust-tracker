@@ -83,7 +83,14 @@ export async function enableBackgroundNotifications(): Promise<
       const same =
         current && new Uint8Array(current as ArrayBuffer).length === expected.length &&
         new Uint8Array(current as ArrayBuffer).every((b, i) => b === expected[i]);
-      if (!same) { try { await sub.unsubscribe(); } catch (_) {} sub = null; }
+      if (!same) {
+        try {
+          await sub.unsubscribe();
+        } catch {
+          // Keep going; the browser subscription can be cleaned up server-side below.
+        }
+        sub = null;
+      }
     }
     if (!sub) {
       sub = await reg.pushManager.subscribe({
@@ -118,8 +125,16 @@ export async function disableBackgroundNotifications(): Promise<void> {
   const sub = await reg?.pushManager.getSubscription();
   if (sub) {
     const endpoint = sub.endpoint;
-    try { await sub.unsubscribe(); } catch (_) {}
-    try { await deletePushSubscription({ data: { endpoint } }); } catch (_) {}
+    try {
+      await sub.unsubscribe();
+    } catch {
+      // Server cleanup is attempted regardless of browser unsubscribe success.
+    }
+    try {
+      await deletePushSubscription({ data: { endpoint } });
+    } catch {
+      // The server subscription can be retried later.
+    }
   }
 }
 

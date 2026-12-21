@@ -23,6 +23,8 @@ function sessionConfig() {
 }
 
 async function assertAdmin() {
+  // TanStack's useSession is a server session API, not a React hook in this helper.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const s = await useSession<AdminGateSession>(sessionConfig());
   if (s.data.adminUnlocked !== true) throw new Response("Unauthorized", { status: 401 });
 }
@@ -84,7 +86,7 @@ const attachmentInput = z
 async function uploadAll(sb: Awaited<ReturnType<typeof db>>, threadId: string, files: z.infer<typeof attachmentInput>) {
   const out: ChatAttachment[] = [];
   for (const f of files ?? []) {
-    const safe = f.name.replace(/[^\w.\-]+/g, "_").slice(-80) || "file";
+    const safe = f.name.replace(/[^\w.-]+/g, "_").slice(-80) || "file";
     const path = `${threadId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safe}`;
     const bytes = Buffer.from(f.base64, "base64");
     const { error } = await sb.storage.from(BUCKET).upload(path, bytes, { contentType: f.type || "application/octet-stream" });

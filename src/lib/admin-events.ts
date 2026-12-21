@@ -189,7 +189,6 @@ export function useAdminEvents(onEvent: (evt: AdminEvent) => void): LiveStatus {
       window.removeEventListener("focus", onWake);
       if (ch) supabase.removeChannel(ch).catch(() => {});
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
 
