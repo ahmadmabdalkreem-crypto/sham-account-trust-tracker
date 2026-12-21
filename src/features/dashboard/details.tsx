@@ -26,7 +26,13 @@ function copyText(v: string) {
       document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
     } catch { /* ignore */ }
   };
-  try { navigator.clipboard?.writeText(v).catch(fallback) ?? fallback(); } catch { fallback(); }
+  try {
+    const write = navigator.clipboard?.writeText(v);
+    if (write) void write.catch(fallback);
+    else fallback();
+  } catch {
+    fallback();
+  }
 }
 
 const ROUTES: { path: string; label: string; status: string; Icon: typeof Home }[] = [

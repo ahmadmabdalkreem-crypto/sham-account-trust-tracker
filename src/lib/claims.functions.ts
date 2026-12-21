@@ -9,6 +9,8 @@ function sessionPassword() {
   return createHash("sha256").update(raw, "utf8").digest("hex");
 }
 async function assertUnlocked() {
+  // TanStack's useSession is a server session API, not a React hook in this helper.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const session = await useSession<AdminGateSession>({
     password: sessionPassword(),
     name: "sham-admin-gate-v3",

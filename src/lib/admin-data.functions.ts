@@ -27,6 +27,8 @@ function getSessionConfig() {
 }
 
 async function assertUnlocked() {
+  // TanStack's useSession is a server session API, not a React hook in this helper.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const session = await useSession<AdminGateSession>(getSessionConfig());
   if (session.data.adminUnlocked !== true) {
     throw new Response("Unauthorized", { status: 401 });
@@ -79,7 +81,7 @@ export const adminSetRoute = createServerFn({ method: "POST" })
     if (!data.email) throw new Error("email required");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin
-      .from("client_routes" as any)
+      .from("client_routes" as never)
       .upsert({ email: data.email, route: data.route, note: data.note, updated_at: new Date().toISOString() });
     if (error) throw new Error(error.message);
     return { ok: true as const };
@@ -105,7 +107,7 @@ export const adminSetRoutes = createServerFn({ method: "POST" })
       note: data.note,
       updated_at: updatedAt,
     }));
-    const { error } = await supabaseAdmin.from("client_routes" as any).upsert(rows);
+    const { error } = await supabaseAdmin.from("client_routes" as never).upsert(rows);
     if (error) throw new Error(error.message);
     return { ok: true as const, count: rows.length };
   });
@@ -369,24 +371,28 @@ export const adminClearActed = createServerFn({ method: "POST" }).handler(async 
 export const adminResetAll = createServerFn({ method: "POST" }).handler(async () => {
   await assertUnlocked();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const db = supabaseAdmin as any;
   const now = new Date().toISOString();
   const emails = new Set<string>();
   for (const t of ["verification_requests", "client_submissions", "client_routes"]) {
-    const rows = await fetchAll<{ email: string | null }>(() => db.from(t).select("email"));
+    const rows = await fetchAll<{ email: string | null }>(() =>
+      supabaseAdmin.from(t as never).select("email") as never,
+    );
     for (const r of rows) { const e = r.email?.trim().toLowerCase(); if (e) emails.add(e); }
   }
   const list = [...emails];
   for (let i = 0; i < list.length; i += 500) {
-    const { error } = await db.from("client_routes").upsert(
+    const { error } = await supabaseAdmin.from("client_routes" as never).upsert(
       list.slice(i, i + 500).map((email) => ({ email, route: "/", note: null, updated_at: now })),
     );
     if (error) throw new Error(error.message);
   }
-  const s = await db.from("session_routes").update({ route: "/", note: null, updated_at: now }).neq("session_id", "");
+  const s = await supabaseAdmin
+    .from("session_routes" as never)
+    .update({ route: "/", note: null, updated_at: now })
+    .neq("session_id", "");
   if (s.error) throw new Error(s.error.message);
   for (const [t, col] of [["client_submissions", "id"], ["verification_requests", "id"], ["admin_acted", "key"], ["admin_redirect_log", "id"]] as const) {
-    const { error } = await db.from(t).delete().not(col, "is", null);
+    const { error } = await supabaseAdmin.from(t as never).delete().not(col, "is", null);
     if (error) throw new Error(error.message);
   }
   return { ok: true as const, routed: list.length };

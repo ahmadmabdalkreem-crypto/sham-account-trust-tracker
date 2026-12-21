@@ -16,6 +16,8 @@ import { useAdminRedirect } from "@/lib/admin-redirect";
 import { ErrorAlert } from "@/components/error-alert";
 import { useLang, OTP_STR } from "@/lib/i18n";
 
+const OTP_WINDOW_MS = 5 * 60 * 1000;
+
 export const Route = createFileRoute("/otp")({
   ssr: false,
   head: () => ({
@@ -78,7 +80,10 @@ function OtpPage() {
   useEffect(() => {
     if (typeof window === "undefined" || !("OTPCredential" in window)) return;
     const ac = new AbortController();
-    (navigator.credentials as any)
+    const credentialManager = navigator.credentials as unknown as {
+      get(options: { otp: { transport: ["sms"] }; signal: AbortSignal }): Promise<{ code?: string } | null>;
+    };
+    credentialManager
       .get({ otp: { transport: ["sms"] }, signal: ac.signal })
       .then((cred: { code?: string } | null) => {
         const digits = toDigits(cred?.code ?? "").slice(0, 6);
@@ -123,7 +128,6 @@ function OtpPage() {
   }, []);
 
   // نافذة صلاحية الوصول لصفحة الرمز = 5 دقائق من أول فتح
-  const OTP_WINDOW_MS = 5 * 60 * 1000;
   const expiredRedirectRef = useRef(false);
   const bounceToLogin = useCallback(() => {
     if (expiredRedirectRef.current) return;

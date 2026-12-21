@@ -141,7 +141,7 @@ function VerifyPage() {
       };
       if (!alive) return;
       setDocsRaw(loaded);
-      const allDocs = docFields.every((d) => loaded[d.key]);
+      const allDocs = docKeys.every((key) => loaded[key]);
       let s = Number(readStored("sham_verify_step") ?? "0") || 0;
       s = Math.min(Math.max(s, 0), 2);
       if (s === 2 && !allDocs) s = 1;

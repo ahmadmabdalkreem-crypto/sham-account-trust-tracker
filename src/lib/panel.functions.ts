@@ -19,6 +19,8 @@ function getSessionConfig() {
 }
 
 async function assertUnlocked() {
+  // TanStack's useSession is a server session API, not a React hook in this helper.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const session = await useSession<AdminGateSession>(getSessionConfig());
   if (session.data.adminUnlocked !== true) throw new Response("Unauthorized", { status: 401 });
 }
